@@ -42,3 +42,9 @@
     transform: translateY(-8px);
     .project-arrow{color: var(--text-hover);}
 }
+
+@media (max-width:1220px){
+    .project-content{
+        margin-bottom: 12px;
+    }
+}

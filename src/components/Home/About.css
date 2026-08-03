@@ -1,5 +1,5 @@
 .journey {
-    min-height: 60vh;
+    min-height: 50vh;
     display: flex;
     justify-items: center;
     flex-direction: column;
@@ -16,6 +16,7 @@
 }
 .journey-step{
     margin: 60px 0;
+    width: 100%;
     padding: 20px;
     border: 3px solid var(--text-color);
     border-radius: 32px;
@@ -24,12 +25,15 @@
     transition: var(--transition);
     &:hover{transform: translateY(-6px);}
 }
-.funfacts{padding: 120px 0;}
+.funfacts{
+    padding: 80px 0 180px;
+}
 .fact-cards{
     padding: 40px 0;
     display: flex;
     justify-content: center;
-    gap: 60px;
+    gap: 40px;
+    flex-wrap: wrap;
 }
 .fact-card{
     padding: 20px;
@@ -44,4 +48,15 @@
 }
 .fact-card img{
     max-width: 180px;
+}
+
+@media(max-width:1220px){
+    .journey-grid{
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0 40px;
+        padding: 40px;
+    }
+    .journey-step{
+        margin: 20px 0;
+    }
 }

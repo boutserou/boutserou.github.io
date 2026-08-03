@@ -9,7 +9,7 @@ import location from "../../assets/images/icons/location.png";
 export default function Footer() {
     return (
         <div className="footer">
-            <h2 className="white-txt contact-title">Let's work together</h2>
+            <h2 className="white-txt contact-title">Contact Me</h2>
             <p className="white-txt contact-description">
                 I'm always open to new opportunities, creative collaborations,
                 and meaningful projects. Whether you're looking for a frontend
@@ -37,7 +37,7 @@ export default function Footer() {
             </div>
             <div className="footer-bottom">
                 <Link to="/" className="nav-logo">JOANNA BOUTSEROU</Link>
-                <p>Interested in Working Together?</p>
+                <p className="white-txt">Interested in Working Together?</p>
                 <p className="white-txt credit">© 2026 Joanna Boutserou. All rights reserved.</p>
             </div>
             

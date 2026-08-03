@@ -43,7 +43,6 @@
     grid-template-columns: repeat(3, 1fr);
     align-items: center;
     justify-content: space-between;
-    color: var(--background);
     border-top: 2px solid;
     padding: 20px 0;
     p{font-size: 16px;}
@@ -61,7 +60,7 @@
 @media (max-width:1440px){
     .footer{
         border-radius: 0;
-        padding: 60px;
+        padding: 40px 20px 0;
     }
     .footer-logo{font-size: 46px;}
     .footer a{font-size: 36px;}
