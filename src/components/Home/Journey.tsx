@@ -2,7 +2,7 @@ import "./About.css"
 
 export default function Journey() {
   return (
-        <div className="journey">
+        <div className="journey" id="journey">
             <h2>My Journey</h2>
             <div className="journey-grid">
                 <div className="journey-step">

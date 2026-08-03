@@ -7,7 +7,7 @@ import folder from "../../assets/images/icons/folder.png";
 
 export default function FunFacts() {
   return (
-        <div className="funfacts">
+        <div className="funfacts" id="other">
             <h2>Outside the Code</h2>
             <div className="fact-cards">
                 <div className="fact-card">

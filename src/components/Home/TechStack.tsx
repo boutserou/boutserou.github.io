@@ -52,7 +52,7 @@ export default function TechStack() {
     });
 
     return (
-        <section className="tech-stack">
+        <section className="tech-stack" id="skills">
             <div className="tech-flex">
                 <h2>Technologies</h2>
                 <div className="tech-tabs">

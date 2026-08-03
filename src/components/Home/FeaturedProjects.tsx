@@ -13,7 +13,7 @@ export default function FeaturedProjects() {
     
     return ( 
         <>
-            <section className="home-projects">
+            <section className="home-projects" id="projects">
                 <div className="projects-flex">
                     <h2>Featured Projects</h2>
                 </div>

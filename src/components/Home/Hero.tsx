@@ -1,7 +1,7 @@
 import "./Hero.css";
 import JoImage from "../../assets/images/jo.jpg";
 
-import { gsap, useGSAP } from "../../lib/gsap";
+import { gsap, useGSAP, ScrollSmoother } from "../../lib/gsap";
 import { Link } from "react-router-dom";
 
 
@@ -20,9 +20,17 @@ export default function Hero() {
             ease: "power1.out",
         })
     });
+    const scrollToSection = (id: string) => {
+        const section = document.getElementById(id);
+
+        if (!section) return;
+
+        ScrollSmoother.get()?.scrollTo(section, true);
+    };
+
 
     return (
-        <section className="about-section">
+        <section className="about-section" id="hero">
             <div className="about-left">
                 <img
                     src={JoImage}
@@ -34,11 +42,19 @@ export default function Hero() {
                 <p className="developer">Software Developer</p>
                 <div className="about-right">
                     <h2>About me</h2>
-                    <p>I am an Informatics Technician graduate with experience in Web development. I am currently based in Athens, Greece. Passionate about development, I enjoy creating responsive, user-focused digital experiences while continuously expanding my skills through new frameworks, tools, and real-world projects.</p>
+                    <p>I am a graduate in Information Technology Applications with experience in Web development. Currently based in Athens, Greece. Passionate about development, I enjoy creating responsive, user-focused digital experiences while continuously expanding my skills through new frameworks, tools, and real-world projects.</p>
                 </div>
                 <div className="about-buttons">
-                    <Link to="/">Download CV</Link>
-                    <Link to="/contact">Get In Touch</Link>
+                    <a href={`${import.meta.env.BASE_URL}Joanna_Boutserou_CV.pdf`} download="Joanna_Boutserou_CV.pdf">
+                        Download CV
+                    </a>
+                    <a href="#contact"
+                    onClick={(e) => {
+                        e.preventDefault();
+                        scrollToSection("contact");
+                    }}>
+                        Get In Touch
+                    </a>
                 </div>
             </div>
             

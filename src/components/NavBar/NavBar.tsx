@@ -1,23 +1,31 @@
 import "./NavBar.css";
-import { Link, useLocation } from "react-router-dom";
 
 import { useRef, useEffect } from "react";
-import { gsap, useGSAP } from "../../lib/gsap";
+import { gsap, useGSAP, ScrollSmoother } from "../../lib/gsap";
 
 import { useUI } from "../../context/UIContent";
 
 export default function NavBar() {
-    const location = useLocation();
     const mobileMenuRef = useRef<HTMLUListElement>(null);
     const tl = useRef<GSAPTimeline | null>(null);
+
     const {
         isMenuOpen,
         setIsMenuOpen,
         isModalOpen,
     } = useUI();
 
-    useGSAP(() => {
+    const scrollToSection = (id: string) => {
+        const section = document.getElementById(id);
 
+        if (!section) return;
+
+        ScrollSmoother.get()?.scrollTo(section, true, "top 120px");
+
+        setIsMenuOpen(false);
+    };
+
+    useGSAP(() => {
         if (!mobileMenuRef.current) return;
 
         gsap.set(mobileMenuRef.current, {
@@ -45,11 +53,9 @@ export default function NavBar() {
                 },
                 "-=0.15"
             );
-
     }, []);
 
     useEffect(() => {
-
         if (!tl.current) return;
 
         if (window.innerWidth > 768) return;
@@ -59,29 +65,76 @@ export default function NavBar() {
         } else {
             tl.current.reverse();
         }
-
     }, [isMenuOpen]);
-
-    useEffect(() => {
-        setIsMenuOpen(false);
-    }, [location.pathname, setIsMenuOpen]);
-
-    const closeMenu = () => setIsMenuOpen(false);
 
     return (
         <nav className="nav-bar">
 
             {/* Desktop */}
             <div className="desktop-nav">
-                <Link to="/" className="nav-logo">JOANNA BOUTSEROU</Link>
+
+                <a
+                    href="#hero"
+                    className="nav-logo"
+                    onClick={(e) => {
+                        e.preventDefault();
+                        scrollToSection("hero");
+                    }}
+                >
+                    JOANNA BOUTSEROU
+                </a>
+
                 <ul>
-                    <li><Link to="/projects">SKILLS</Link></li>
-                    <li><Link to="/projects">PROJECTS</Link></li>
-                    <li><Link to="/contact">CONTACT</Link></li>
-                    <li><Link to="/contact">GET IN TOUCH</Link></li>
+                    <li>
+                        <a
+                            href="#journey"
+                            onClick={(e) => {
+                                e.preventDefault();
+                                scrollToSection("journey");
+                            }}
+                        >
+                            JOURNEY
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#skills"
+                            onClick={(e) => {
+                                e.preventDefault();
+                                scrollToSection("skills");
+                            }}>
+                            SKILLS
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#projects"
+                            onClick={(e) => {
+                                e.preventDefault();
+                                scrollToSection("projects");
+                            }}>
+                            PROJECTS
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#other"
+                            onClick={(e) => {
+                                e.preventDefault();
+                                scrollToSection("other");
+                            }}>
+                            OTHER
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#contact"
+                            onClick={(e) => {
+                                e.preventDefault();
+                                scrollToSection("contact");
+                            }}>
+                            GET IN TOUCH
+                        </a>
+                    </li>
                 </ul>
             </div>
-            
 
             {/* Mobile */}
 
@@ -99,12 +152,54 @@ export default function NavBar() {
                 ref={mobileMenuRef}
                 className="mobile-nav"
             >
-                <li><Link to="/" onClick={closeMenu}>Home</Link></li>
-                <li><Link to="/about" onClick={closeMenu}>About</Link></li>
-                <li><Link to="/projects" onClick={closeMenu}>Projects</Link></li>
-                <li><Link to="/contact" onClick={closeMenu}>Contact</Link></li>
-            </ul>
+                <li>
+                    <a
+                        href="#hero"
+                        onClick={(e) => {
+                            e.preventDefault();
+                            scrollToSection("hero");
+                        }}
+                    >
+                        Home
+                    </a>
+                </li>
 
+                <li>
+                    <a
+                        href="#about"
+                        onClick={(e) => {
+                            e.preventDefault();
+                            scrollToSection("about");
+                        }}
+                    >
+                        Skills
+                    </a>
+                </li>
+
+                <li>
+                    <a
+                        href="#projects"
+                        onClick={(e) => {
+                            e.preventDefault();
+                            scrollToSection("projects");
+                        }}
+                    >
+                        Projects
+                    </a>
+                </li>
+
+                <li>
+                    <a
+                        href="#contact"
+                        onClick={(e) => {
+                            e.preventDefault();
+                            scrollToSection("contact");
+                        }}
+                    >
+                        Contact
+                    </a>
+                </li>
+            </ul>
         </nav>
     );
 }
