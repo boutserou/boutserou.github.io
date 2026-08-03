@@ -2,7 +2,6 @@ import "./Hero.css";
 import JoImage from "../../assets/images/jo.jpg";
 
 import { gsap, useGSAP, ScrollSmoother } from "../../lib/gsap";
-import { Link } from "react-router-dom";
 
 
 export default function Hero() {
