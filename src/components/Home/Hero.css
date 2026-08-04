@@ -5,7 +5,7 @@
     gap: 40px;
     align-items: center;
     justify-items: center;
-    padding: 0 5%;
+    padding: 0 40px;
 }
 .about-left img{
     height: 500px;
@@ -60,12 +60,17 @@
         padding: 80px 0;
     }
 }
-@media(max-width:870px){
+@media (max-height:800px){
     .about-section{
-        grid-template-columns: 1fr;
+        padding: 100px 20px;
+    }
+}
+@media(max-width:870px){
+    .about-section {
+        display: flex;
         max-width: 690px;
-        margin: 0 auto;
         text-align: center;
+        flex-direction: column-reverse;
     }
     .about-buttons{
         justify-content: center;

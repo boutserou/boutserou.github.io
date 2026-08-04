@@ -43,7 +43,7 @@
     .project-arrow{color: var(--text-hover);}
 }
 
-@media (max-width:1220px){
+@media (max-width:1360px){
     .project-content{
         margin-bottom: 12px;
     }

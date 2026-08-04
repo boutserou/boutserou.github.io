@@ -74,7 +74,7 @@
 .mobile-nav{
     display:none;
 }
-@media (max-width:940px){
+@media (max-width:1000px){
     .desktop-nav{
         display:none;
     }

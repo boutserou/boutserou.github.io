@@ -20,7 +20,7 @@
 .social-icons {
     display: flex;
     flex-wrap: wrap;
-    gap: 40px;
+    gap: 0 40px;
     justify-content: center;
 }
 .social-icon{
@@ -65,9 +65,13 @@
     .footer-logo{font-size: 46px;}
     .footer a{font-size: 36px;}
 }
-@media(max-width:680px){
-    .footer{
-        padding: 40px;
+@media(max-width:1060px){
+    .footer-bottom {
+        display: flex;
+        flex-direction: column-reverse;
+        gap: 12px;
     }
+}
+@media(max-width:680px){
     .footer-logo{font-size: 42px;}
 }

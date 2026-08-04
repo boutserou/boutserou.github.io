@@ -58,7 +58,7 @@ export default function NavBar() {
     useEffect(() => {
         if (!tl.current) return;
 
-        if (window.innerWidth > 768) return;
+        if (window.innerWidth > 1000) return;
 
         if (isMenuOpen) {
             tl.current.play();
@@ -154,28 +154,26 @@ export default function NavBar() {
             >
                 <li>
                     <a
-                        href="#hero"
+                        href="#journey"
                         onClick={(e) => {
                             e.preventDefault();
-                            scrollToSection("hero");
+                            scrollToSection("journey");
                         }}
                     >
-                        Home
+                        Journey
                     </a>
                 </li>
-
                 <li>
                     <a
-                        href="#about"
+                        href="#skills"
                         onClick={(e) => {
                             e.preventDefault();
-                            scrollToSection("about");
+                            scrollToSection("skills");
                         }}
                     >
                         Skills
                     </a>
                 </li>
-
                 <li>
                     <a
                         href="#projects"
@@ -187,7 +185,6 @@ export default function NavBar() {
                         Projects
                     </a>
                 </li>
-
                 <li>
                     <a
                         href="#contact"

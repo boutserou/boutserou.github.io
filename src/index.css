@@ -64,4 +64,10 @@ a:hover{
 
 @media (max-width:1080px){
   h1{font-size: 74px;}
+  h2{font-size: 56px;}
+}
+@media(max-width:540px){
+  .gutter {
+      margin: 0 10px;
+  }
 }
