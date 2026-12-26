@@ -1,5 +1,5 @@
 export default function Projects() {
   return (
-      <h1 className="projects">Coming Soon..</h1>
+      <h1 className="projects" tabIndex={-1}>Coming Soon..</h1>
   );
 }

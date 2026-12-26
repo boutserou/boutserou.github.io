@@ -4,7 +4,8 @@
 
 :root {
   --text-color: #1b1b1b;
-  --text-hover: #D97706;
+  --text-hover: #A85508;
+  --accent-on-dark: #D97706;
   --transition: 0.4s ease;
   --background: #f2ecff;
   --lighter-bg: #f9f6ff;
@@ -57,6 +58,49 @@ a{text-decoration: none;}
 a:hover{
   transform: translateY(2px);
   color: var(--text-hover);
+}
+
+/* Accessibility */
+.nav-bar,
+.footer{
+  --text-hover: var(--accent-on-dark);
+}
+.visually-hidden{
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip-link{
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 1000;
+  padding: 10px 16px;
+  border: 3px solid var(--text-color);
+  border-radius: 12px;
+  background: var(--background);
+  font-size: 24px;
+  /* Hidden with opacity, not moved off-screen: ScrollSmoother would try to scroll to it. */
+  opacity: 0;
+  pointer-events: none;
+}
+.skip-link:focus{
+  opacity: 1;
+  pointer-events: auto;
+}
+:focus-visible{
+  outline: 3px solid var(--text-hover);
+  outline-offset: 4px;
+}
+h1:focus{outline: none;}
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
 
 .white-txt{color: var(--background);}
