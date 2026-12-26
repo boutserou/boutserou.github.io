@@ -1,11 +1,13 @@
 import "./Hero.css";
 import JoImage from "../../assets/images/jo.jpg";
 
-import { gsap, useGSAP, ScrollSmoother } from "../../lib/gsap";
+import { gsap, useGSAP, prefersReducedMotion, scrollToSection } from "../../lib/gsap";
 
 
 export default function Hero() {
     useGSAP(() => {
+        if (prefersReducedMotion()) return;
+
         gsap.from(".hero-section", {
         opacity: 0,
         y: -80,
@@ -19,13 +21,6 @@ export default function Hero() {
             ease: "power1.out",
         })
     });
-    const scrollToSection = (id: string) => {
-        const section = document.getElementById(id);
-
-        if (!section) return;
-
-        ScrollSmoother.get()?.scrollTo(section, true);
-    };
 
 
     return (
@@ -33,11 +28,11 @@ export default function Hero() {
             <div className="about-left">
                 <img
                     src={JoImage}
-                    alt="Joanna"
+                    alt="Joanna Boutserou standing beside a painted wall"
                 />
             </div>
             <div className="right-about">
-                <h1>Joanna Boutserou</h1>
+                <h1 tabIndex={-1}>Joanna Boutserou</h1>
                 <p className="developer">Software Developer</p>
                 <div className="about-right">
                     <h2>About me</h2>

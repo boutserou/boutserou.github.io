@@ -1,6 +1,6 @@
 import "./Footer.css";
 
-import { ScrollSmoother } from "../../lib/gsap";
+import { scrollToSection } from "../../lib/gsap";
 
 import gmail from "../../assets/images/icons/gmail.png";
 import linkedin from "../../assets/images/icons/linkedin.png";
@@ -8,14 +8,6 @@ import whatsapp from "../../assets/images/icons/whatsapp.png";
 import location from "../../assets/images/icons/location.png";
 
 export default function Footer() {
-
-    const scrollToSection = (id: string) => {
-        const section = document.getElementById(id);
-
-        if (!section) return;
-
-        ScrollSmoother.get()?.scrollTo(section, true);
-    };
 
     return (
         <footer className="footer" id="contact">
@@ -31,7 +23,7 @@ export default function Footer() {
             <div className="social-icons">
                 <div className="social-icon">
                     <a href="mailto:boutserou@gmail.com">
-                        <img src={gmail} alt="Gmail" />
+                        <img src={gmail} alt="Email" />
                     </a>
                 </div>
 
@@ -47,7 +39,7 @@ export default function Footer() {
                         target="_blank"
                         rel="noopener noreferrer"
                     >
-                        <img src={linkedin} alt="LinkedIn" />
+                        <img src={linkedin} alt="LinkedIn (opens in a new tab)" />
                     </a>
                 </div>
 
@@ -57,7 +49,7 @@ export default function Footer() {
                         target="_blank"
                         rel="noopener noreferrer"
                     >
-                        <img src={location} alt="Location" />
+                        <img src={location} alt="Athens on Google Maps (opens in a new tab)" />
                     </a>
                 </div>
             </div>

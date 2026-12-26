@@ -1,7 +1,7 @@
 import "./ProjectModal.css";
 import type { Project } from "../../types/Project";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { useUI } from "../../context/UIContent";
 
@@ -19,6 +19,39 @@ export default function ProjectModal(
     }: ProjectModalProps) 
     {
 
+    const closeButtonRef = useRef<HTMLButtonElement>(null);
+    const onCloseRef = useRef(onClose);
+
+    const {
+        setIsMenuOpen,
+        setIsModalOpen,
+    } = useUI();
+
+    useEffect(() => {
+        onCloseRef.current = onClose;
+    }, [onClose]);
+
+    // Keep keyboard and screen reader users inside the dialog while it is open,
+    // then put them back on the card they came from.
+    useEffect(() => {
+        const opener = document.activeElement as HTMLElement | null;
+        const page = document.getElementById("root");
+
+        const closeOnEscape = (e: KeyboardEvent) => {
+            if (e.key === "Escape") onCloseRef.current();
+        };
+
+        document.addEventListener("keydown", closeOnEscape);
+        page?.setAttribute("inert", "");
+        closeButtonRef.current?.focus();
+
+        return () => {
+            document.removeEventListener("keydown", closeOnEscape);
+            page?.removeAttribute("inert");
+            opener?.focus({ preventScroll: true });
+        };
+    }, []);
+
     useEffect(() => {
         setIsMenuOpen(false);
         setIsModalOpen(true);
@@ -30,21 +63,28 @@ export default function ProjectModal(
             document.body.style.overflowY = "";
             document.documentElement.style.overflowY = "";
         };
-    }, []);
-
-    const {
-        setIsMenuOpen,
-        setIsModalOpen,
-    } = useUI();
+    }, [setIsMenuOpen, setIsModalOpen]);
 
     return createPortal(
         <div className="project-modal-overlay" onClick={onClose}>
-            <div className="project-modal" onClick={(e) => e.stopPropagation()}>
-                <button className="close-button" onClick={onClose}>
+            <div
+                className="project-modal"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="project-modal-title"
+                onClick={(e) => e.stopPropagation()}
+            >
+                <button
+                    ref={closeButtonRef}
+                    type="button"
+                    className="close-button"
+                    aria-label="Close case study"
+                    onClick={onClose}
+                >
                     ✕
                 </button>
 
-                <h2>{project.title}</h2>
+                <h2 id="project-modal-title">{project.title}</h2>
 
                 <p>{project.longDescription}</p>
 
@@ -74,7 +114,7 @@ export default function ProjectModal(
 
                 <img
                     src={project.image}
-                    alt={project.title}
+                    alt={`Home page of the ${project.title} website`}
                 />
 
                 <a
@@ -83,6 +123,7 @@ export default function ProjectModal(
                     rel="noopener noreferrer"
                 >
                     Visit Website
+                    <span className="visually-hidden"> (opens in a new tab)</span>
                 </a>
             </div>
         </div>,
