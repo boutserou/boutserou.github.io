@@ -11,22 +11,22 @@ export default function FunFacts() {
             <h2>Outside the Code</h2>
             <div className="fact-cards">
                 <div className="fact-card">
-                    <img src={drink} alt="drink"/>
+                    <img src={drink} alt=""/>
                     <h3>Drink of Choice</h3>
                     <p>Chocolate over Coffee!</p>
                 </div>
                 <div className="fact-card">
-                    <img src={moon} alt="moon"/>
+                    <img src={moon} alt=""/>
                     <h3>Most Productive</h3>
                     <p>Early mornings and late nights</p>
                 </div>
                 <div className="fact-card">
-                    <img src={games} alt="game"/>
+                    <img src={games} alt=""/>
                     <h3>Gaming</h3>
                     <p>I love both console and pc gaming</p>
                 </div>
                 <div className="fact-card">
-                    <img src={folder} alt="folder"/>
+                    <img src={folder} alt=""/>
                     <h3>Organised in Chaos</h3>
                     <p>I like to keep my folders clean and organised</p>
                 </div>

@@ -1,7 +1,7 @@
 import "./TechStack.css";
 
 import { useRef, useState } from "react";
-import { gsap, useGSAP } from "../../lib/gsap";
+import { gsap, useGSAP, prefersReducedMotion } from "../../lib/gsap";
 
 import { techStack } from "../../data/techStack";
 
@@ -14,6 +14,10 @@ export default function TechStack() {
     const changeTab = (index: number) => {
         if (index === activeTab) return;
         if (!timelineRef.current) return;
+        if (prefersReducedMotion()) {
+            setActiveTab(index);
+            return;
+        }
         gsap.to(timelineRef.current, {
             clipPath: "inset(0 0 0 100%)",
             opacity: 0,
@@ -24,6 +28,8 @@ export default function TechStack() {
     };
 
     useGSAP(() => {
+        if (prefersReducedMotion()) return;
+
         const q = gsap.utils.selector(contentRef);
         const tl = gsap.timeline();
         tl.from(timelineRef.current, {
@@ -55,10 +61,12 @@ export default function TechStack() {
         <section className="tech-stack" id="skills">
             <div className="tech-flex">
                 <h2>Technologies</h2>
-                <div className="tech-tabs">
+                <div className="tech-tabs" role="group" aria-label="Technology categories">
                     {techStack.map((category, index) => (
                         <button
                             key={category.title}
+                            type="button"
+                            aria-pressed={activeTab === index}
                             className={activeTab === index ? "active" : ""}
                             onClick={() => changeTab(index)}
                         >
@@ -73,7 +81,7 @@ export default function TechStack() {
                     {techStack[activeTab].technologies.map((tech, index) => (
                         <div key={tech} className={`tech-node ${index % 2 === 0 ? "top" : "bottom"}`}>
                             <span className="tech-label"> {tech} </span>
-                            <div className="circle" />
+                            <div className="circle" aria-hidden="true" />
                         </div>
                     ))}
                 </div>

@@ -14,7 +14,7 @@ export default function ProjectCard({
         <article className="project-card">
             <img
                 src={project.image}
-                alt={project.title}
+                alt=""
             />
 
             <div className="project-content">
@@ -28,7 +28,13 @@ export default function ProjectCard({
                 <p className="project-arrow">See Case Study ➜</p>
 
             </div>
-            <button className="project-card-link" onClick={() => onOpen(project)}></button>
+            <button
+                type="button"
+                className="project-card-link"
+                aria-label={`See case study: ${project.title}`}
+                aria-haspopup="dialog"
+                onClick={() => onOpen(project)}
+            ></button>
         </article>
     );
 

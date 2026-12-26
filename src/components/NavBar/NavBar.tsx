@@ -1,12 +1,13 @@
 import "./NavBar.css";
 
 import { useRef, useEffect } from "react";
-import { gsap, useGSAP, ScrollSmoother } from "../../lib/gsap";
+import { gsap, useGSAP, prefersReducedMotion, scrollToSection as scrollTo } from "../../lib/gsap";
 
 import { useUI } from "../../context/UIContent";
 
 export default function NavBar() {
     const mobileMenuRef = useRef<HTMLUListElement>(null);
+    const burgerRef = useRef<HTMLButtonElement>(null);
     const tl = useRef<GSAPTimeline | null>(null);
 
     const {
@@ -16,12 +17,7 @@ export default function NavBar() {
     } = useUI();
 
     const scrollToSection = (id: string) => {
-        const section = document.getElementById(id);
-
-        if (!section) return;
-
-        ScrollSmoother.get()?.scrollTo(section, true, "top 120px");
-
+        scrollTo(id, "top 120px");
         setIsMenuOpen(false);
     };
 
@@ -60,15 +56,31 @@ export default function NavBar() {
 
         if (window.innerWidth > 1000) return;
 
-        if (isMenuOpen) {
+        if (prefersReducedMotion()) {
+            tl.current.progress(isMenuOpen ? 1 : 0).pause();
+        } else if (isMenuOpen) {
             tl.current.play();
         } else {
             tl.current.reverse();
         }
     }, [isMenuOpen]);
 
+    useEffect(() => {
+        if (!isMenuOpen) return;
+
+        const closeOnEscape = (e: KeyboardEvent) => {
+            if (e.key !== "Escape") return;
+
+            setIsMenuOpen(false);
+            burgerRef.current?.focus();
+        };
+
+        document.addEventListener("keydown", closeOnEscape);
+        return () => document.removeEventListener("keydown", closeOnEscape);
+    }, [isMenuOpen, setIsMenuOpen]);
+
     return (
-        <nav className="nav-bar">
+        <nav className="nav-bar" aria-label="Main">
 
             {/* Desktop */}
             <div className="desktop-nav">
@@ -139,6 +151,11 @@ export default function NavBar() {
             {/* Mobile */}
 
             <button
+                ref={burgerRef}
+                type="button"
+                aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+                aria-expanded={isMenuOpen}
+                aria-controls="mobile-menu"
                 disabled={isModalOpen}
                 className={`burger ${isMenuOpen ? "open" : ""}`}
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
@@ -150,6 +167,7 @@ export default function NavBar() {
 
             <ul
                 ref={mobileMenuRef}
+                id="mobile-menu"
                 className="mobile-nav"
             >
                 <li>
